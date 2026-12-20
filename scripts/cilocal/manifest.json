@@ -247,6 +247,10 @@
       "steps": {
         "assert the pair landed under the platform it claims": {
           "skip": "substitutes matrix.platform into the path, which only exists inside the matrix job; scripts/verify-prebuilds.mjs runs the same layout and header check before publish"
+        },
+        "verify the pair checksums": {
+          "command": "node bindings/node/scripts/verify-prebuilds.mjs bindings/node/prebuilds --platform linux-x64",
+          "why": "locally the Linux x64 build produces this one platform pair; the release workflow runs the same checksum verification for all four pairs"
         }
       }
     },
